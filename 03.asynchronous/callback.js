@@ -9,7 +9,7 @@ db.run(
   )`,
   () => {
     console.log("books テーブルを作成しました");
-    
+
     db.run(
       "INSERT INTO books (title) VALUES (?)",
       ["JavaScript入門"],
@@ -21,6 +21,7 @@ db.run(
           [this.lastID],
           (_error, row) => {
             console.log("取得したレコード:", row);
+
             db.run("DROP TABLE books", () => {
               console.log("books テーブルを削除しました");
               db.close();
