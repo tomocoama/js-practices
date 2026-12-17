@@ -1,32 +1,4 @@
-import sqlite3 from "sqlite3";
-
-const db = new sqlite3.Database(":memory:");
-
-function run(sql, params = []) {
-  return new Promise((resolve, reject) => {
-    db.run(sql, params, function (error) {
-      if (error) {
-        reject(error);
-        return;
-      }
-
-      resolve({ lastID: this.lastID, changes: this.changes });
-    });
-  });
-};
-
-function get(sql, params = []) {
-  return new Promise((resolve, reject) => {
-    db.get(sql, params, (error, row) => {
-      if (error) {
-        reject(error);
-        return;
-      }
-
-      resolve(row);
-    });
-  });
-}
+import { db, run, get } from "./db-promises.js";
 
 run(`
   CREATE TABLE books (
